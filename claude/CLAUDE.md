@@ -59,3 +59,6 @@ review comments, Confluence, commit messages, and markdown docs. Code is exempt.
   without explicit instruction.
 - Keep commit subjects imperative and under ~72 characters; explain the *why* in
   the body ONLY when it isn't obvious.
+- When I say a PR is squashed (or squash-merged) to main, run the `squashed` zsh
+  function from my `zshrc` on the current branch. If the sandbox blocks the
+  `git pull`, tell me to run `! squashed` instead.

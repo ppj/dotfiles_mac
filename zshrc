@@ -137,6 +137,24 @@ clean_merged_branches() {
     fi
 }
 
+# After the current branch's PR is squash-merged and its remote branch deleted.
+# Force delete (-D) is needed because a squash merge leaves the branch looking unmerged.
+squashed() {
+    local branch=$(git branch --show-current)
+    local main=$(git_main_branch)
+    if [ "$branch" = "$main" ]; then
+        echo "Already on $main."
+        return 1
+    fi
+    git switch "$main" && git pull || return 1
+    # Guard against force-deleting a branch whose PR is not actually merged yet
+    if git rev-parse --verify -q "refs/remotes/origin/$branch" >/dev/null; then
+        echo "origin/$branch still exists. Not deleting $branch."
+        return 1
+    fi
+    git branch -D "$branch"
+}
+
 # vim & nvim (Neovim)
 alias vime='vim -u essential.vim'
 alias nvim_reset='rm -rf ~/.local/state/nvim ~/.local/share/nvim ~/.config/nvim/lazy-lock.json'
