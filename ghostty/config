@@ -49,6 +49,7 @@
 # resize-overlay-duration = 4s 200ms
 
 font-family = Monaco
+font-family = Kohinoor Devanagari
 font-size = 15
 foreground = #afafaf
 cursor-color = #c7c7c7
