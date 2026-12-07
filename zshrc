@@ -171,6 +171,16 @@ export PG_USER=${USER}
 # fuzzy finder fzf
 eval "$(fzf --zsh)"
 
+# Android: use the Java runtime bundled with Android Studio, and the SDK's
+# platform-tools (adb, fastboot). Skipped on machines without them.
+android_studio_jbr="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+[ -d "$android_studio_jbr" ] && export JAVA_HOME="$android_studio_jbr"
+unset android_studio_jbr
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export PATH="$PATH:$ANDROID_HOME/platform-tools"
+fi
+
 # brew path
 export PATH="/usr/local/sbin:$PATH"
 export PATH="/usr/local/opt/openssl@3/bin:$PATH"
