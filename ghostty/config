@@ -49,7 +49,8 @@
 # resize-overlay-duration = 4s 200ms
 
 font-family = Monaco
-font-family = Kohinoor Devanagari
+# Devanagari, Vedic Extensions, Devanagari Extended
+font-codepoint-map = U+0900-U+097F,U+1CD0-U+1CFF,U+A8E0-U+A8FF=Kohinoor Devanagari
 font-size = 15
 foreground = #afafaf
 cursor-color = #c7c7c7
