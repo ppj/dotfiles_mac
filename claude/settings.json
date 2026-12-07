@@ -1,14 +1,17 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "alwaysThinkingEnabled": true,
+  "autoCompactEnabled": true,
   "compactPrompt": "When compacting, you MUST preserve:\n1. All rules and constraints from CLAUDE.md and system prompt — copy them verbatim\n2. Current task context and progress\n3. File paths that were modified\n4. Specific error messages and their solutions\n5. User corrections and preferences stated during the session\n\nYou MAY summarize:\n- Tool call outputs (keep conclusions, drop raw output)\n- File contents that were read (keep what was learned, drop the text)\n- Exploratory steps that led nowhere",
   "editorMode": "vim",
   "effortLevel": "high",
   "enabledPlugins": {
     "awsresearch@cultureamp": true,
     "claude-code-setup@claude-plugins-official": true,
+    "i-have-adhd@i-have-adhd": true,
     "jira@cultureamp": true,
     "linear@claude-plugins-official": true,
+    "ponytail@ponytail": true,
     "pyright-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
@@ -16,7 +19,20 @@
     "swift-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true
   },
-  "gitAttribution": false,
+  "extraKnownMarketplaces": {
+    "i-have-adhd": {
+      "source": {
+        "path": "/Users/prasanna.joshi/i-have-adhd",
+        "source": "directory"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "repo": "DietrichGebert/ponytail",
+        "source": "github"
+      }
+    }
+  },
   "hooks": {
     "Notification": [
       {
@@ -70,7 +86,12 @@
       }
     ]
   },
-  "includeCoAuthoredBy": false,
+  "model": "opus[1m]",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    }
+  },
   "permissions": {
     "allow": [
       "Read",
